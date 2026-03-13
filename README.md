@@ -4,7 +4,7 @@
 - Java 17+
 - Maven 3.9+
 - For **local** runs: Chrome installed (Selenium uses built-in driver management).
-- For **TestMu AI** runs: TestMu AI account; set `TESTMU_USERNAME` and `TESTMU_ACCESS_KEY`.
+- For **TestMu AI** runs: TestMu AI account; set `LT_USERNAME` and `LT_ACCESS_KEY`.
 
 ## Run tests
 
@@ -16,9 +16,29 @@ mvn test
 
 ### TestMu AI (Windows 11, latest Chrome)
 Set your TestMu AI username and access key (from the TestMu AI automation dashboard), then run:
+#### Linux/macOS
+
 ```bash
-export TESTMU_USERNAME=your_username
-export TESTMU_ACCESS_KEY=your_access_key
+export LT_USERNAME=your_username
+export LT_ACCESS_KEY=your_access_key
+cd selenium-java-project
+mvn test
+```
+
+#### Windows (CMD)
+
+```bat
+set LT_USERNAME=your_username
+set LT_ACCESS_KEY=your_access_key
+cd selenium-java-project
+mvn test
+```
+
+#### Windows (PowerShell)
+
+```powershell
+$env:LT_USERNAME="your_username"
+$env:LT_ACCESS_KEY="your_access_key"
 cd selenium-java-project
 mvn test
 ```

@@ -5,9 +5,7 @@ import java.net.URL;
 import java.time.Duration;
 import java.util.HashMap;
 import java.util.Map;
-import java.net.MalformedURLException;
-import java.net.URL;
-import java.time.Duration;
+
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
@@ -19,15 +17,15 @@ import org.openqa.selenium.remote.RemoteWebDriver;
  * returns a local Chrome driver using Selenium's built-in driver management.
  */
 public final class DriverFactory {
-  private static final String TESTMU_USER_ENV = "TESTMU_USERNAME";
-  private static final String TESTMU_KEY_ENV = "TESTMU_ACCESS_KEY";
-  private static final String TESTMU_GRID_URL = "https://hub.lambdatest.com/wd/hub";
+  private static final String LT_USERNAME     = "LT_USERNAME";
+  private static final String LT_ACCESS_KEY = "LT_ACCESS_KEY";
+  private static final String LT_GRID_URL   = "https://hub.lambdatest.com/wd/hub";
 
   private DriverFactory() {}
 
   public static WebDriver create() {
-    String username = System.getenv(TESTMU_USER_ENV);
-    String accessKey = System.getenv(TESTMU_KEY_ENV);
+    String username = System.getenv(LT_USERNAME);
+    String accessKey = System.getenv(LT_ACCESS_KEY);
 
     if (username != null && !username.isBlank() && accessKey != null && !accessKey.isBlank()) {
       return createTestMuDriver(username.trim(), accessKey.trim());
@@ -37,7 +35,7 @@ public final class DriverFactory {
 
   /**
    * Remote WebDriver for TestMu AI: Windows 11, latest Chrome. Credentials from environment
-   * variables TESTMU_USERNAME and TESTMU_ACCESS_KEY.
+   * variables LT_USERNAME and LT_ACCESS_KEY.
    */
   private static WebDriver createTestMuDriver(String username, String accessKey) {
     // W3C-compliant capabilities for LambdaTest/TestMu AI:
@@ -52,15 +50,15 @@ public final class DriverFactory {
     ltOptions.put("project", "selenium-java-project");
     ltOptions.put("build", "testng-suite");
     ltOptions.put("name", "E-Commerce search: Macbook Air");
-    ltOptions.put("selenium_version", "4.0.0");
+    ltOptions.put("selenium_version", "latest");
     ltOptions.put("w3c", true);
     browserOptions.setCapability("LT:Options", ltOptions);
 
     URL gridUrl;
     try {
-      gridUrl = new URL(TESTMU_GRID_URL);
+      gridUrl = new URL(LT_GRID_URL);
     } catch (MalformedURLException e) {
-      throw new RuntimeException("Invalid TestMu grid URL: " + TESTMU_GRID_URL, e);
+      throw new RuntimeException("Invalid LT grid URL: " + LT_GRID_URL, e);
     }
 
     WebDriver driver = new RemoteWebDriver(gridUrl, browserOptions);
